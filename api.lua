@@ -950,3 +950,12 @@ minetest.register_on_joinplayer(function(player)
 	meta:set_int("repellant",0)
 end)
 
+--death is an escape
+minetest.register_on_dieplayer(function(player)
+
+	if not player then return end
+
+	local meta = player:get_meta()
+	meta:set_int("snakepoison", 0)
+	water_life.change_hud(player, "poison", 0)
+end)

@@ -325,21 +325,9 @@ function water_life.lq_jumpattack(self,height,target,extra)
 								" you are finally IMMUNE to their poison."))
 							return true
 						end
-						if not join or (os.time() - join) >
-							water_life.newplayerbonus * 86400 then
-								meta:set_int("snakepoison",1)
-								water_life.change_hud(target,"poison")
-						else
-							local left = water_life.newplayerbonus -
-									math.floor((os.time() - join) / 
-									86400 * 100) / 100
-								minetest.chat_send_player(
-									target:get_player_name(),
-									minetest.colorize('#fd4000', 
-									">>> A rattlesnake bit you. New player"..
-									"bonus of "..left.. " days left. Catch "..
-									"3 snakes to craft antiserum"))
-						end
+						meta:set_int("snakepoison",1)
+						water_life.change_hud(target,"poison")
+
 						meta:set_int("bitten", 1)
 						minetest.after(10,function()
 							meta:set_int("bitten",0)
